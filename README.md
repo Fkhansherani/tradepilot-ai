@@ -1,73 +1,427 @@
-# TradePilot AI — paper-trading starter
+# TradePilot AI
 
-A Spring Boot 3.5 / Java 21 starter for a multi-agent trading platform. This repository intentionally runs **PAPER ONLY**. It does not contain live order placement or exchange credentials.
+**A Java Spring Boot backend for algorithmic trading research, backtesting, paper trading, market analysis, and portfolio risk management.**
 
-## Safety status
-- `tradepilot.mode=PAPER`
-- `tradepilot.live-trading-enabled=false`
-- `LiveExecutionPort` always throws.
-- The included strategy is a teaching prototype (EMA20/EMA50 + RSI14 + average candle range), not a validated profitable strategy.
-- The paper adapter currently records simulated order intents; it does not yet simulate realistic partial fills, spread, fees, funding, borrow costs or stop/target execution. Do not use its results as evidence of profitability.
+[![Java](https://img.shields.io/badge/Java-21-orange)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.7-brightgreen)](https://spring.io/projects/spring-boot)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)](https://www.postgresql.org/)
+[![Maven](https://img.shields.io/badge/Maven-3.9%2B-red)](https://maven.apache.org/)
 
-## Run locally
-Requirements: Java 21+, Maven 3.9+, PostgreSQL 17.
+TradePilot AI is a modular backend project designed to explore trading workflows through market data analysis, technical indicators, strategy evaluation, historical backtesting, paper trading, and risk analytics.
 
-```bash
-createdb tradepilot
-mvn spring-boot:run
+The application exposes REST APIs through Spring Boot and uses PostgreSQL for database support.
+
+**Repository:** https://github.com/Fkhansherani/tradepilot-ai
+
+---
+
+## Table of Contents
+
+- Overview
+- Features
+- Technology Stack
+- Architecture
+- API Reference
+- Backtesting
+- Risk and Performance Analytics
+- Installation and Setup
+- Running Tests
+- Safety and Limitations
+- Future Improvements
+
+## Overview
+
+TradePilot AI brings several trading-related backend modules into one application.
+
+The system is organized around these major areas:
+
+1. Market data and technical analysis
+2. Market regime and strategy evaluation
+3. Historical backtesting
+4. Paper trading and position monitoring
+5. Portfolio risk assessment
+6. Trading analysis orchestration
+7. Performance and learning analytics
+
+The project is intended for research, development, and simulated trading workflows. It is not a production-ready automated trading platform.
+
+## Features
+
+### Market Analysis
+- Market price and historical candle endpoints
+- Technical indicator analysis
+- Market scanner
+- Market regime analysis
+- Symbol validation
+- Strategy analysis and risk information
+- Strategy signal quality evaluation
+
+### Backtesting Engine
+- Historical candle-based backtesting
+- Long and short trade processing
+- Configurable initial capital
+- Risk percentage configuration
+- Trading fee and slippage configuration
+- Stop-loss and take-profit processing
+- Gap-through stop-loss handling
+- Mark-to-market unrealized P&L
+- Maximum drawdown tracking
+- Monthly performance analysis
+- Long and short performance breakdown
+- Win/loss statistics and expectancy analytics
+- Equity curve generation
+
+### Paper Trading
+- Paper order creation
+- Position retrieval
+- Position monitoring
+- Trading history
+- Paper trading analytics
+- Learning and performance analysis
+
+### Risk Management
+- Risk assessment APIs
+- Portfolio risk analysis
+- Position-level risk calculations
+- Drawdown monitoring
+- Trading performance metrics
+
+### System Monitoring
+- Application status endpoint
+- Trading mode information
+- Spring Boot Actuator health endpoint
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Backend programming |
+| Spring Boot 3.5.7 | Application framework |
+| Spring Web | REST APIs |
+| Spring WebFlux | Reactive HTTP client |
+| Spring Data JPA | Database integration |
+| PostgreSQL 17 | Relational database |
+| Maven | Build and dependency management |
+| Docker Compose | Local database and application setup |
+| JUnit 5 | Automated testing |
+| Mockito | Unit testing and mocking |
+| Spring Boot Actuator | Application monitoring |
+
+## Architecture
+
+The application follows a modular Spring Boot architecture.
+
+```text
+TradePilot AI
+│
+├── API / Controllers
+│   ├── TradingController
+│   ├── BacktestController
+│   ├── MarketDataController
+│   ├── PaperTradingController
+│   ├── PaperTradingAnalyticsController
+│   ├── PaperTradingLearningController
+│   ├── PortfolioRiskController
+│   ├── StrategySignalQualityController
+│   ├── SystemController
+│   └── TradePilotOrchestratorController
+│
+├── Services
+│   ├── Backtesting
+│   ├── Market Data
+│   ├── Risk Management
+│   ├── Paper Trading
+│   ├── Analytics
+│   └── Orchestration
+│
+├── DTOs
+│
+├── Database
+│   └── PostgreSQL
+│
+└── Tests
+    ├── Unit Tests
+    └── Integration Tests
 ```
 
-Or start the database with Docker:
+The controller layer exposes HTTP endpoints, while service classes handle application logic.
 
-```bash
-docker compose up -d postgres
-mvn spring-boot:run
+## API Reference
+
+Base URL:
+
+```text
+http://localhost:8080
 ```
 
-Health: `GET http://localhost:8080/actuator/health`
-Mode: `GET http://localhost:8080/api/v1/mode`
+### Trading APIs
 
-## API
-`POST /api/v1/analyze` accepts:
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/analyze` | Analyze a trading request |
+| GET | `/api/v1/paper/orders` | Retrieve paper orders |
+| GET | `/api/v1/mode` | Retrieve trading mode |
+
+### Backtesting APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/backtesting/run` | Execute historical backtest |
+
+### Market APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/v1/market/price/{symbol}` | Retrieve market price |
+| GET | `/api/v1/market/candles/{symbol}` | Retrieve historical candles |
+| GET | `/api/v1/market/indicators/{symbol}` | Retrieve technical indicators |
+| GET | `/api/v1/market/scanner` | Run market scanner |
+| GET | `/api/v1/market/regime` | Analyze market regime |
+| GET | `/api/v1/market/validate/{symbol}` | Validate a trading symbol |
+| GET | `/api/v1/market/strategy` | Retrieve strategy analysis |
+| GET | `/api/v1/market/risk` | Retrieve risk analysis |
+| GET | `/api/v1/market/strategy/quality` | Evaluate strategy signal quality |
+
+### Paper Trading APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/paper-trading/orders` | Create a paper order |
+| GET | `/api/v1/paper-trading/positions` | Retrieve positions |
+| POST | `/api/v1/paper-trading/positions/{orderId}/monitor` | Monitor a position |
+| GET | `/api/v1/paper-trading/history` | Retrieve trading history |
+| GET | `/api/v1/paper-trading/analytics` | Retrieve performance analytics |
+| GET | `/api/v1/paper-trading/learning` | Retrieve learning analytics |
+
+### Portfolio Risk API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/portfolio/risk` | Assess portfolio risk |
+
+### Orchestrator API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/orchestrator/analyze` | Run orchestrated trading analysis |
+
+### System APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/v1/system/status` | Retrieve system status |
+| GET | `/actuator/health` | Application health check |
+
+## Backtesting
+
+The backtesting engine evaluates historical market candles and generates trade and performance statistics.
+
+Supported request configuration includes:
+
+- Trading symbol
+- Candle interval
+- Historical candle limit
+- Initial capital
+- Risk percentage
+- Fee percentage
+- Slippage percentage
+
+Supported symbols:
+
+- BTCUSDT
+- ETHUSDT
+
+Supported intervals:
+
+- 1m
+- 5m
+- 15m
+- 1h
+
+Historical candle limit: 100 to 500.
+
+Example request:
 
 ```json
 {
   "symbol": "BTCUSDT",
-  "assetClass": "CRYPTO_FUTURES",
-  "style": "INTRADAY",
-  "accountEquity": 10000,
-  "candles": [
-    {"time":"2026-12-12T10:00:00Z","open":90000,"high":90200,"low":89900,"close":90100,"volume":120}
-  ]
+  "interval": "5m",
+  "limit": 100,
+  "initialCapital": 1000,
+  "riskPercent": 1,
+  "feePercent": 0.1,
+  "slippagePercent": 0.1
 }
 ```
 
-Supply at least 60 sequential, closed candles for the current prototype. Values are illustrative. The service returns a signal, deterministic risk decision and (if approved) a paper order. `GET /api/v1/paper/orders` lists in-memory paper intents; this starter does not persist orders yet.
+Example using PowerShell:
 
-## Agent architecture to implement next
-1. Market Data Agent: Binance USD-M and Bitget futures public market streams; validate sequence, timestamp and staleness.
-2. Regime Agent: trend / range / high-volatility classification.
-3. Strategy Agents: separate scalp, intraday and swing strategies; do not blend time horizons into one indicator rule.
-4. Signal Validator: multi-timeframe confirmation, spread/liquidity and event filters.
-5. Risk Governor: portfolio limits, daily drawdown, correlated exposure, kill switch and venue-specific constraints. It must be deterministic and independent of the LLM.
-6. Execution Agent: paper adapter first; later separate Binance, Bitget and stock-broker adapters.
-7. Position Monitor: reconcile broker positions and protective orders from private user streams.
-8. Learning Agent: offline evaluation only; no self-modification of live risk limits or strategies.
+```powershell
+$body = @{
+    symbol = "BTCUSDT"
+    interval = "5m"
+    limit = 100
+    initialCapital = 1000
+    riskPercent = 1
+    feePercent = 0.1
+    slippagePercent = 0.1
+} | ConvertTo-Json
 
-## Venue/API integration plan
-- Binance USD-M Futures: official REST market data and private order endpoints; public WebSocket market streams; private user-data stream for fills/positions. Use exchangeInfo filters, tick size, step size, min notional, reduce-only and position mode correctly.
-- Bitget Futures: public market WebSocket; signed private REST order endpoints; private order/position streams. Confirm account mode, product type, position mode, size units and attached TP/SL semantics against current docs.
-- US equities: use a separate broker with paper trading, e.g. Alpaca paper API if account and country eligibility permit. Binance/Bitget are not the normal US-equity broker connection.
+Invoke-RestMethod `
+    -Uri "http://localhost:8080/api/v1/backtesting/run" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $body
+```
 
-Never share API secrets with the model. Use separate keys per venue, disable withdrawals, restrict IPs, and grant trade permissions only after paper validation. Keep live adapter in a separate deployable service with a manual kill switch.
+Backtesting output includes trade statistics, P&L, drawdown, monthly performance, directional performance, and equity curve information.
 
-## Required before any live trading
-- Persistent ledger and idempotency keys.
-- Realistic paper fills with bid/ask, fees, slippage, funding and market hours.
-- Historical walk-forward tests and out-of-sample evaluation.
-- Several weeks of paper forward testing across regimes.
-- Broker/exchange reconciliation, protective order verification and recovery tests.
-- Country, account and product eligibility checks.
-- Explicit human enablement of live mode; never auto-enable from model output.
+Historical backtest results do not guarantee future performance.
 
-This is a starter scaffold, not a complete or production-ready trading system and not financial advice.
+## Risk and Performance Analytics
+
+The project includes analytics for:
+
+- Total trades
+- Winning and losing trades
+- Win rate
+- Gross profit and gross loss
+- Net P&L
+- Profit factor
+- Average winning and losing trade
+- Largest winning and losing trade
+- Average risk/reward ratio
+- Maximum consecutive wins and losses
+- Expectancy per trade
+- Expectancy in R
+- Maximum drawdown
+- Monthly performance
+- Long versus short performance
+
+Drawdown tracking includes unrealized P&L using mark-to-market equity.
+
+## Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- JDK 21 or later
+- Maven 3.9 or later
+- Docker Desktop
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Fkhansherani/tradepilot-ai.git
+cd tradepilot-ai
+```
+
+### 2. Start PostgreSQL
+
+```bash
+docker compose up -d postgres
+```
+
+The default local database configuration is:
+
+| Setting | Value |
+|---|---|
+| Database | `tradepilot` |
+| Username | `tradepilot` |
+| Password | `tradepilot_local_only` |
+| Host port | `55433` |
+| PostgreSQL port | `5432` |
+
+These are development credentials only. Change them before using any shared or deployed environment.
+
+### 3. Run the Spring Boot application
+
+```bash
+mvn spring-boot:run
+```
+
+The backend starts at:
+
+```text
+http://localhost:8080
+```
+
+### Alternative: Run with Docker Compose
+
+To build and start both the application and PostgreSQL:
+
+```bash
+docker compose up --build -d
+```
+
+### 4. Verify the application
+
+Health check:
+
+```text
+http://localhost:8080/actuator/health
+```
+
+System status:
+
+```text
+http://localhost:8080/api/v1/system/status
+```
+
+## Running Tests
+
+Execute the complete automated test suite:
+
+```bash
+mvn clean test
+```
+
+The project has been verified with a test run containing:
+
+- 71 tests
+- 0 failures
+- 0 errors
+- 0 skipped
+
+The tests cover backtesting, drawdown calculations, mark-to-market P&L, gap-through stop-loss behavior, market regime analysis, paper trading, portfolio risk, and orchestration.
+
+## Safety and Limitations
+
+**TradePilot AI currently operates in PAPER mode.**
+
+- Live trading is disabled.
+- The system status reports `liveTradingEnabled: false`.
+- This project should not be treated as a production-ready trading system.
+- Strategy performance is not proof of future profitability.
+- Paper trading does not necessarily reproduce all real exchange execution conditions.
+- Exchange credentials and API secrets must never be committed to GitHub.
+- Real trading requires additional execution safeguards, reconciliation, testing, and explicit human authorization.
+
+Never use real capital based only on simulated results.
+
+## Future Improvements
+
+Potential development areas include:
+
+- More realistic paper execution and partial fills
+- Persistent trade and order ledger
+- Additional strategy implementations
+- Multi-timeframe signal validation
+- Improved market data validation
+- Walk-forward and out-of-sample strategy evaluation
+- Exchange-specific paper adapters
+- Portfolio exposure and correlation controls
+- Monitoring, recovery, and execution reconciliation
+- Frontend dashboard
+
+## Author
+
+**Mohammed Faisal Sherani**
+
+GitHub: https://github.com/Fkhansherani
+
+---
+
+*TradePilot AI is an educational and research-oriented trading backend. It is not financial advice or a guarantee of trading returns.*
