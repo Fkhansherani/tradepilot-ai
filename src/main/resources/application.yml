@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: tradepilot-ai
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tradepilot}
+    username: ${DB_USER:tradepilot}
+    password: ${DB_PASSWORD:tradepilot_local_only}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: false
+server:
+  port: ${PORT:8080}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+tradepilot:
+  mode: PAPER
+  live-trading-enabled: false
+  risk:
+    risk-per-trade: 0.0025
+    max-daily-loss: 0.01
+    max-open-positions: 1
+    max-notional-equity-fraction: 0.20
+    max-leverage: 1.0
+    max-slippage-bps: 10
+    min-risk-reward: 2.0

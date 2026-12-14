@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: tradepilot
+      POSTGRES_USER: tradepilot
+      POSTGRES_PASSWORD: tradepilot_local_only
+    ports: ["55433:5432"]
+    volumes: ["tradepilot_pg:/var/lib/postgresql/data"]
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/tradepilot
+      DB_USER: tradepilot
+      DB_PASSWORD: tradepilot_local_only
+    ports: ["8080:8080"]
+    depends_on: [postgres]
+volumes:
+  tradepilot_pg:
