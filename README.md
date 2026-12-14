@@ -1,4 +1,4 @@
-# TradePilot AI
+﻿# TradePilot AI
 
 **A Java Spring Boot backend for algorithmic trading research, backtesting, paper trading, market analysis, and portfolio risk management.**
 
@@ -113,35 +113,35 @@ The application follows a modular Spring Boot architecture.
 
 ```text
 TradePilot AI
-│
-├── API / Controllers
-│   ├── TradingController
-│   ├── BacktestController
-│   ├── MarketDataController
-│   ├── PaperTradingController
-│   ├── PaperTradingAnalyticsController
-│   ├── PaperTradingLearningController
-│   ├── PortfolioRiskController
-│   ├── StrategySignalQualityController
-│   ├── SystemController
-│   └── TradePilotOrchestratorController
-│
-├── Services
-│   ├── Backtesting
-│   ├── Market Data
-│   ├── Risk Management
-│   ├── Paper Trading
-│   ├── Analytics
-│   └── Orchestration
-│
-├── DTOs
-│
-├── Database
-│   └── PostgreSQL
-│
-└── Tests
-    ├── Unit Tests
-    └── Integration Tests
+â”‚
+â”œâ”€â”€ API / Controllers
+â”‚   â”œâ”€â”€ TradingController
+â”‚   â”œâ”€â”€ BacktestController
+â”‚   â”œâ”€â”€ MarketDataController
+â”‚   â”œâ”€â”€ PaperTradingController
+â”‚   â”œâ”€â”€ PaperTradingAnalyticsController
+â”‚   â”œâ”€â”€ PaperTradingLearningController
+â”‚   â”œâ”€â”€ PortfolioRiskController
+â”‚   â”œâ”€â”€ StrategySignalQualityController
+â”‚   â”œâ”€â”€ SystemController
+â”‚   â””â”€â”€ TradePilotOrchestratorController
+â”‚
+â”œâ”€â”€ Services
+â”‚   â”œâ”€â”€ Backtesting
+â”‚   â”œâ”€â”€ Market Data
+â”‚   â”œâ”€â”€ Risk Management
+â”‚   â”œâ”€â”€ Paper Trading
+â”‚   â”œâ”€â”€ Analytics
+â”‚   â””â”€â”€ Orchestration
+â”‚
+â”œâ”€â”€ DTOs
+â”‚
+â”œâ”€â”€ Database
+â”‚   â””â”€â”€ PostgreSQL
+â”‚
+â””â”€â”€ Tests
+    â”œâ”€â”€ Unit Tests
+    â””â”€â”€ Integration Tests
 ```
 
 The controller layer exposes HTTP endpoints, while service classes handle application logic.
@@ -370,6 +370,20 @@ System status:
 http://localhost:8080/api/v1/system/status
 ```
 
+## API Documentation (Swagger / OpenAPI)
+
+TradePilot AI provides interactive REST API documentation through Swagger UI.
+
+When the application is running locally, access:
+
+- **Swagger UI:** http://localhost:8080/swagger-ui/index.html
+- **OpenAPI JSON:** http://localhost:8080/v3/api-docs
+
+Swagger documents the available REST API endpoints, request parameters, request bodies, response structures, and supported schemas.
+
+You can explore endpoints and send API requests directly from the Swagger UI using the **Try it out** feature.
+
+The API documentation covers market analysis, market data, historical backtesting, paper trading, portfolio risk management, strategy quality, and orchestration.
 ## Running Tests
 
 Execute the complete automated test suite:
@@ -425,3 +439,4 @@ GitHub: https://github.com/Fkhansherani
 ---
 
 *TradePilot AI is an educational and research-oriented trading backend. It is not financial advice or a guarantee of trading returns.*
+
