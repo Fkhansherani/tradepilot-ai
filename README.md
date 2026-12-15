@@ -1,4 +1,5 @@
-﻿# TradePilot AI
+﻿
+# TradePilot AI
 
 **A Java Spring Boot backend for algorithmic trading research, backtesting, paper trading, market analysis, and portfolio risk management.**
 
@@ -48,6 +49,7 @@ The project is intended for research, development, and simulated trading workflo
 ## Features
 
 ### Market Analysis
+
 - Market price and historical candle endpoints
 - Technical indicator analysis
 - Market scanner
@@ -57,6 +59,7 @@ The project is intended for research, development, and simulated trading workflo
 - Strategy signal quality evaluation
 
 ### Backtesting Engine
+
 - Historical candle-based backtesting
 - Long and short trade processing
 - Configurable initial capital
@@ -72,6 +75,7 @@ The project is intended for research, development, and simulated trading workflo
 - Equity curve generation
 
 ### Paper Trading
+
 - Paper order creation
 - Position retrieval
 - Position monitoring
@@ -80,6 +84,7 @@ The project is intended for research, development, and simulated trading workflo
 - Learning and performance analysis
 
 ### Risk Management
+
 - Risk assessment APIs
 - Portfolio risk analysis
 - Position-level risk calculations
@@ -87,6 +92,7 @@ The project is intended for research, development, and simulated trading workflo
 - Trading performance metrics
 
 ### System Monitoring
+
 - Application status endpoint
 - Trading mode information
 - Spring Boot Actuator health endpoint
@@ -113,35 +119,35 @@ The application follows a modular Spring Boot architecture.
 
 ```text
 TradePilot AI
-â”‚
-â”œâ”€â”€ API / Controllers
-â”‚   â”œâ”€â”€ TradingController
-â”‚   â”œâ”€â”€ BacktestController
-â”‚   â”œâ”€â”€ MarketDataController
-â”‚   â”œâ”€â”€ PaperTradingController
-â”‚   â”œâ”€â”€ PaperTradingAnalyticsController
-â”‚   â”œâ”€â”€ PaperTradingLearningController
-â”‚   â”œâ”€â”€ PortfolioRiskController
-â”‚   â”œâ”€â”€ StrategySignalQualityController
-â”‚   â”œâ”€â”€ SystemController
-â”‚   â””â”€â”€ TradePilotOrchestratorController
-â”‚
-â”œâ”€â”€ Services
-â”‚   â”œâ”€â”€ Backtesting
-â”‚   â”œâ”€â”€ Market Data
-â”‚   â”œâ”€â”€ Risk Management
-â”‚   â”œâ”€â”€ Paper Trading
-â”‚   â”œâ”€â”€ Analytics
-â”‚   â””â”€â”€ Orchestration
-â”‚
-â”œâ”€â”€ DTOs
-â”‚
-â”œâ”€â”€ Database
-â”‚   â””â”€â”€ PostgreSQL
-â”‚
-â””â”€â”€ Tests
-    â”œâ”€â”€ Unit Tests
-    â””â”€â”€ Integration Tests
+│
+├── API / Controllers
+│   ├── TradingController
+│   ├── BacktestController
+│   ├── MarketDataController
+│   ├── PaperTradingController
+│   ├── PaperTradingAnalyticsController
+│   ├── PaperTradingLearningController
+│   ├── PortfolioRiskController
+│   ├── StrategySignalQualityController
+│   ├── SystemController
+│   └── TradePilotOrchestratorController
+│
+├── Services
+│   ├── Backtesting
+│   ├── Market Data
+│   ├── Risk Management
+│   ├── Paper Trading
+│   ├── Analytics
+│   └── Orchestration
+│
+├── DTOs
+│
+├── Database
+│   └── PostgreSQL
+│
+└── Tests
+    ├── Unit Tests
+    └── Integration Tests
 ```
 
 The controller layer exposes HTTP endpoints, while service classes handle application logic.
@@ -384,6 +390,7 @@ Swagger documents the available REST API endpoints, request parameters, request 
 You can explore endpoints and send API requests directly from the Swagger UI using the **Try it out** feature.
 
 The API documentation covers market analysis, market data, historical backtesting, paper trading, portfolio risk management, strategy quality, and orchestration.
+
 ## Running Tests
 
 Execute the complete automated test suite:
@@ -392,14 +399,27 @@ Execute the complete automated test suite:
 mvn clean test
 ```
 
-The project has been verified with a test run containing:
+The complete test suite has been verified with:
 
-- 71 tests
-- 0 failures
-- 0 errors
-- 0 skipped
+- **94 tests**
+- **0 failures**
+- **0 errors**
+- **0 skipped**
 
-The tests cover backtesting, drawdown calculations, mark-to-market P&L, gap-through stop-loss behavior, market regime analysis, paper trading, portfolio risk, and orchestration.
+The tests cover:
+
+- Backtesting and trade execution calculations
+- Drawdown and mark-to-market P&L
+- Gap-through stop-loss behavior
+- Market regime analysis
+- Paper trading and position monitoring
+- Portfolio risk management
+- Strategy signal quality
+- Trading analysis orchestration
+- REST API controller integration tests
+- System status and trading mode endpoints
+
+Controller integration tests use Spring MVC test support and mocked services to verify HTTP responses, request validation, and API behavior.
 
 ## Safety and Limitations
 
@@ -439,4 +459,3 @@ GitHub: https://github.com/Fkhansherani
 ---
 
 *TradePilot AI is an educational and research-oriented trading backend. It is not financial advice or a guarantee of trading returns.*
-
